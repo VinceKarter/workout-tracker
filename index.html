@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiftLogic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong class="brand-wordmark"><span class="brand-lift">Lift</span><span class="brand-logic">Logic</span><span class="brand-ai">AI</span></strong>
+            <small>Adaptive fitness coach</small>
+          </div>
+        </a>
+        <nav class="site-nav">
+          <a class="active" href="index.html">Dashboard</a>
+          <a href="calculators.html">Calculators</a>
+          <a href="nutrition.html">Nutrition</a>
+          <a href="workouts.html">Workouts</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero hero-dashboard">
+          <div class="hero-copy">
+            <p class="eyebrow">Adaptive fitness coach</p>
+            <h1>Generate a smarter plan before you ever touch the weights.</h1>
+            <p>
+              Pick your goal, training level, and workout style, then let the
+              app build a split that actually matches how often you should train.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#plan-builder">Build workout plan</a>
+              <a class="secondary-link" href="calculators.html">Open calculators</a>
+            </div>
+          </div>
+          <div class="hero-stack">
+            <article class="hero-tile spotlight">
+              <span>Core feature</span>
+              <strong>Auto or manual split</strong>
+              <p>Choose your own structure or let LiftLogic recommend one.</p>
+            </article>
+            <article class="hero-tile mini">
+              <span>Tracks</span>
+              <strong>Goal + experience</strong>
+            </article>
+            <article class="hero-tile mini">
+              <span>Tools</span>
+              <strong>Macros, plans, workouts</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="signal-grid" id="coach-signals"></section>
+
+        <section class="overview-grid" id="dashboard-overview"></section>
+
+        <section class="panel" id="plan-builder">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h2>Build your setup</h2>
+            </div>
+          </div>
+          <form id="profile-form" class="profile-grid">
+            <label>
+              Body weight
+              <div class="input-wrap">
+                <input type="number" id="weight" min="60" max="500" value="180" />
+                <span>lb</span>
+              </div>
+            </label>
+            <label>
+              Age
+              <div class="input-wrap">
+                <input type="number" id="age" min="16" max="80" value="25" />
+                <span>yrs</span>
+              </div>
+            </label>
+            <label>
+              Height
+              <div class="height-group">
+                <div class="input-wrap">
+                  <input type="number" id="height-feet" min="3" max="8" value="5" />
+                  <span>ft</span>
+                </div>
+                <div class="input-wrap">
+                  <input type="number" id="height-inches" min="0" max="11" value="10" />
+                  <span>in</span>
+                </div>
+              </div>
+            </label>
+            <label>
+              Goal
+              <select id="goal">
+                <option value="cut">Cut</option>
+                <option value="maintain">Maintain</option>
+                <option value="bulk" selected>Lean bulk</option>
+              </select>
+            </label>
+            <label>
+              Gender
+              <select id="gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>
+              Activity
+              <select id="activity">
+                <option value="1.2">Low</option>
+                <option value="1.375">Light</option>
+                <option value="1.55" selected>Moderate</option>
+                <option value="1.725">High</option>
+                <option value="1.9">Very high</option>
+              </select>
+            </label>
+            <label>
+              Experience
+              <select id="experience">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+          </form>
+          <div id="metrics" class="metrics-grid"></div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel callout-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Workout Style</p>
+                <h2>Choose how plans get built</h2>
+              </div>
+            </div>
+            <div class="mode-grid">
+              <label class="mode-card">
+                <input type="radio" name="mode" value="auto" checked />
+                <span>Auto Generate</span>
+                <small>LiftLogic picks weekly training days from your experience level.</small>
+              </label>
+              <label class="mode-card">
+                <input type="radio" name="mode" value="manual" />
+                <span>Choose Split</span>
+                <small>You choose the weekly training frequency yourself.</small>
+              </label>
+            </div>
+            <div id="manualOptions" class="manual-options is-hidden">
+              <label>
+                Split length
+                <select id="splitChoice">
+                  <option value="3">3 Days</option>
+                  <option value="4">4 Days</option>
+                  <option value="5">5 Days</option>
+                  <option value="6">6 Days</option>
+                </select>
+              </label>
+            </div>
+            <div class="action-row">
+              <button id="generate-plan" type="button" class="primary-link action-button">Generate Plan</button>
+              <button id="regenerate-sets" type="button" class="secondary-link action-button secondary-action">Reset Smart Suggestions</button>
+            </div>
+            <div id="coaching-notes" class="coaching-notes"></div>
+          </article>
+
+          <article class="panel feature-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Workout Plan</p>
+                <h2>Generated output</h2>
+              </div>
+            </div>
+            <div id="workoutOutput" class="plan-grid"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Weekly Adjustment</p>
+              <h2>Check in and get next-step recommendations</h2>
+            </div>
+          </div>
+          <div class="adjustment-grid">
+            <div class="adjustment-stack">
+              <form id="checkin-form" class="profile-grid">
+                <label>
+                  Last week average weight
+                  <div class="input-wrap">
+                    <input type="number" id="last-week-weight" min="60" max="500" step="0.1" value="180" />
+                    <span>lb</span>
+                  </div>
+                </label>
+                <label>
+                  This week average weight
+                  <div class="input-wrap">
+                    <input type="number" id="current-week-weight" min="60" max="500" step="0.1" value="180" />
+                    <span>lb</span>
+                  </div>
+                </label>
+                <label>
+                  Training performance
+                  <select id="performance-trend">
+                    <option value="up">Improving</option>
+                    <option value="flat" selected>About the same</option>
+                    <option value="down">Going down</option>
+                  </select>
+                </label>
+                <label>
+                  Recovery and energy
+                  <select id="recovery-score">
+                    <option value="good" selected>Good</option>
+                    <option value="mixed">Mixed</option>
+                    <option value="poor">Poor</option>
+                  </select>
+                </label>
+                <label>
+                  Nutrition adherence
+                  <select id="adherence-score">
+                    <option value="high" selected>High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+              </form>
+
+              <div class="adjustment-log panel-shell">
+                <div class="section-heading compact-heading">
+                  <div>
+                    <p class="eyebrow">Weekly Log</p>
+                    <h3>Save body weight and energy</h3>
+                  </div>
+                </div>
+                <div class="progress-log">
+                  <label>
+                    Weekly body weight
+                    <div class="input-wrap">
+                      <input type="number" id="weekly-weight" min="60" max="500" step="0.1" placeholder="180" />
+                      <span>lb</span>
+                    </div>
+                  </label>
+                  <label>
+                    Energy 1-10
+                    <input type="number" id="energy-level" min="1" max="10" step="1" placeholder="7" />
+                  </label>
+                  <button id="log-week" type="button" class="primary-link action-button">Log Week</button>
+                </div>
+                <div class="chart-shell">
+                  <div class="section-heading compact-heading">
+                    <div>
+                      <p class="eyebrow">Trend Chart</p>
+                      <h3>See your weight trend</h3>
+                    </div>
+                  </div>
+                  <canvas id="progressChart" height="120"></canvas>
+                  <p id="progress-chart-empty" class="progress-history-empty">Log weekly body weight to unlock your trend chart.</p>
+                </div>
+                <div id="progress-history" class="progress-history"></div>
+              </div>
+            </div>
+            <div id="adjustment-output" class="adjustment-output"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-nav" aria-label="Quick navigation">
+        <a href="#plan-builder">Profile</a>
+        <a href="#workoutOutput">Plan</a>
+        <a href="#checkin-form">Progress</a>
+      </nav>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
